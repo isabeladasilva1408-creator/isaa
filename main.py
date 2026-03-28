@@ -2,7 +2,8 @@ import asyncio
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, ContextTypes
 
-TOKEN = "8573765603:AAHxq7igHxmWqXKjMEMhahYQD2tNUNqwM6o"
+import os
+TOKEN = os.getenv("TOKEN")
 
 
 # ===== MENU PRINCIPAL =====
