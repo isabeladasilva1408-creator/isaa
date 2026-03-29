@@ -202,3 +202,21 @@ app.add_handler(CallbackQueryHandler(button))
 
 print("Bot rodando...")
 app.run_polling()
+
+from flask import Flask
+import threading
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Bot rodando!"
+
+def run_bot():
+    import asyncio
+    asyncio.run(main())  # sua função principal do bot
+
+if __name__ == "__main__":
+    t = threading.Thread(target=run_bot)
+    t.start()
+    app.run(host="0.0.0.0", port=10000)
